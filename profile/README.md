@@ -1,53 +1,64 @@
-﻿### Larus Flight Information Data System for Gliders ###
+﻿<p align="center">
+  <img src="img/larus_logo.png" width="110" alt="Larus logo">
+</p>
 
-This project provides hardware and software to create a **Data-Acquisition and Presentation System** for **Gliders** including data output to **Flight Management Systems** like [XCsoar](https://github.com/XCSoar).
+<h2 align="center">Larus – open flight information system for gliders</h2>
 
-The core component is a **INS-augmented satellite variometer**.
+<p align="center">
+  INS-augmented satellite variometer · attitude (AHRS) · real-time wind · data logger<br>
+  CAN · NMEA · WLAN · Bluetooth · works with <a href="https://github.com/XCSoar/XCSoar">XCSoar</a> and <a href="https://opensoar.de">OpenSoar</a>
+</p>
 
-The **Larus display** is used to provide the essential information for glider pilots without unneccesary overhead.
+### The system
 
-**External Precision-Magnetometer Sensor** to be placed away from magnetic disturbances.
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="img/display.jpg" width="400" alt="Larus displays"><br>
+      <b>Display</b> – 57 mm instrument, Rust firmware
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="img/sensor.jpg" width="400" alt="Larus sensor"><br>
+      <b>Sensor</b> – IMU, pressure sensors and GNSS
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="img/sensor_dgnss.jpg" width="400" alt="Larus D-GNSS sensor"><br>
+      <b>D-GNSS sensor</b> – satellite compass
+    </td>
+    <td align="center" valign="top">
+      <img src="img/magnetometer.jpg" width="400" alt="External magnetometer"><br>
+      <b>External magnetometer</b> – away from disturbances
+    </td>
+  </tr>
+</table>
 
-**Support for the lastest uBlox X20D D-GNSS Tri-Band-Receiver** with sensor firmware 0.8.0-8 or later.
+**The sensor provides** precise position and velocity (GNSS) · attitude and true heading, optionally from D-GNSS ·
+ultra-fast GNSS/INS variometer · real-time wind and air density · automatic 3D compass calibration with a worldwide
+magnetic model · 100 Hz data logger on micro-SD, also for UAV and test flights.
 
-### Overview
-- The documentation starting point is here: https://github.com/larus-breeze/doc_larus
+> [!NOTE]
+> **A new sensor firmware release is coming soon.** Highlights since release 0.7.6:
+> - **New navigation core** – attitude and variometer from an inertial navigation filter: more precise attitude, a faster and cleaner vario
+> - **u-blox ZED-X20D** tri-band dual-antenna receiver, D-GNSS antennas in any geometry (e.g. one antenna in the fin)
+> - **GNSS outage fallback** – if the GNSS fails in flight, a GNSS-free AHRS and the pressure variometer take over
+> - **Smooth wind display** – no more jumps when entering or leaving a thermal
+> - **Air density and static pressure error** learned in flight
+> - **Compass calibration** – external magnetometer fully supported, implausible calibrations rejected
+> - **WLAN companion** – web interface, log download and a WLAN ↔ CAN bridge, Bluetooth fallback
+> - **Robust logging** – log format LRSX V2, crash reports, more reliable SD card handling
 
-### Frontend
-- 57mm display unit. With transflective 2" display or a round 2.1" Display, STM32H7 and Rust firmware. 
-![Frontend New Units](frontend_new_units.jpg)
+### Repositories
 
-### Sensor
+| | Hardware | Software |
+|---|---|---|
+| **Sensor** | [hw_sensor](https://github.com/larus-breeze/hw_sensor) | [sw_sensor](https://github.com/larus-breeze/sw_sensor) (firmware), [sw_algorithms_lib](https://github.com/larus-breeze/sw_algorithms_lib) (navigation algorithms) |
+| **Display** | | [sw_frontend_rs](https://github.com/larus-breeze/sw_frontend_rs) (Rust) |
+| **External magnetometer** | | [sw_magnetometer_RM3100](https://github.com/larus-breeze/sw_magnetometer_RM3100) |
+| **Tools** | | [sw_tools](https://github.com/larus-breeze/sw_tools) – flight log analyzer, software-in-the-loop simulator, converters |
+| **Documentation** | | [doc_larus](https://github.com/larus-breeze/doc_larus) – start here: system description, CAN and NMEA specification, log format |
 
-Sensor hardware containing an **IMU**, **pressure sensors** and a **(D-)GNSS**
-The sensor firmware is providing essential information for glider navigation like
+**Contributing:** see [CONTRIBUTING.md](https://github.com/larus-breeze/.github/blob/main/CONTRIBUTING.md).
 
-  - **Position (Precision GNSS)**,
-  - **AHRS** = Attitude including true heading, optionally with D-GNSS satellite-based heading
-  - GNSS/INS-based **ultra-fast variometer**
-  - **Real-time wind measurement**
-  - **Air-density** measurement
-  - Automatic **3D high precision compass calibration**
-  - Worldwide automatic adaption to the local **magnetic induction parameters** using NOAA data
-  - Connectivity via **CAN, Bluetooth or WLAN, RS232 and USB**
-
-<!--  -->
-The Larus project maintains a Software-In-The-Loop **SIL-Simulator** to test and qualify algorithms.
-
-Some more details about the features can be found under [algorithms](https://github.com/larus-breeze/sw_sensor_algorithms).
-
-The sensor unit can also be used as a universal data logger for manned or UAV test flights with a sampling-rate of 100 Hz.
-The logger can write it's data to a micro-sd with a virtually unlimited capacity.
-
-![Assembled](GNSS-Assembled.jpg)
-**Fully assembled unit with single GNSS**
-
-![Assembled DGNSS](DGNSS-Assembly.jpg)
-**DGNSS (Sat Compass) Larus Sensor**
-
-![Magnetometer](magnetometer.jpg)
-**External Magnetometer**
-
-<!--  -->
-Our logo comes from: Ludovic Péron, CC BY-SA 3.0
-
+<sub>Logo: Ludovic Péron, CC BY-SA 3.0</sub>
